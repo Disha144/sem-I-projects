@@ -1,0 +1,584 @@
+import java.util.*;
+class InventoryManagementSystem11{
+
+    // declaring instance variables
+
+    static int product_no;
+    static int update_no;
+    static int delete_no;
+    int search_id;
+    int total_product_price=0;
+    boolean checkProduct = false;
+    String adminName;
+    String shopName;
+
+    // declaring arrays
+
+    int[] id;
+    String[] name;
+    String[] category;
+    double[] price;
+    int[] quantity;
+    int[] reorderLevel;
+    int[] delete_id;
+    int[] delete_quantity;
+    int[] update_id;
+    int[] update_quantity;
+    double[] production_price;    // SP - CP
+    double[] profitMargin;        // above diff is added
+
+    // Admin setup
+    void setupAdmin() {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("----------------------------------------------------------------------------------------------");
+        System.out.println();
+        System.out.print("Enter Admin Name: ");
+        adminName = sc.nextLine();
+        System.out.print("Enter Shop Name: ");
+        shopName = sc.nextLine();
+        System.out.println("Admin and Shop setup completed.");
+        System.out.println();
+        System.out.println("----------------------------------------------------------------------------------------------");
+        System.out.println();
+    }// setupAdimn() complete
+
+    // taking inputs
+
+    void setProduct(){
+
+        id=new int[product_no];
+        name=new String[product_no];
+        category=new String[product_no];
+        price=new double[product_no];
+        quantity=new int[product_no];
+        reorderLevel=new int[product_no];
+
+        for(int i=0;i<product_no;i++){
+            Scanner sc=new Scanner(System.in);
+
+            System.out.println("-------------------------------- Enter the following : --------------------------------------");
+            System.out.println();
+            System.out.print("Enter Product ID : ");
+            id[i] = sc.nextInt();
+            sc.nextLine();
+
+            System.out.print("Enter Product Name : ");
+            name[i] = sc.nextLine();
+
+            System.out.print("Enter Category : ");
+            category[i] = sc.nextLine();
+
+            System.out.print("Enter Price : ");
+            price[i] = sc.nextDouble();
+
+            System.out.print("Enter Quantity : ");
+            quantity[i] = sc.nextInt();
+
+            System.out.print("Enter Reorder Level : ");
+            reorderLevel[i] = sc.nextInt();
+
+            System.out.println("------------------------------ Product Added Succdesfully -------------------------------------");
+            System.out.println();
+
+        }
+    }// setProduct complete
+
+
+    // sorting id in ascending order
+
+    void sort_id(){
+
+        for(int i=0;i<product_no;i++){
+            for(int j=i+1;j<product_no;j++){
+
+                if(id[i]>id[j]){
+
+                    // for price array
+                    double tempprice=price[i];
+                    price[i]=price[j];
+                    price[j]=tempprice;
+
+                    // for category array
+                    String tempcategory=category[i];
+                    category[i]=category[j];
+                    category[j]=tempcategory;
+
+                    // for id array
+                    int tempid=id[i];
+                    id[i]=id[j];
+                    id[j]=tempid;
+
+                    // for product name array
+                    String tempname=name[i];
+                    name[i]=name[j];
+                    name[j]=tempname;
+
+                    // for quantity array
+                    int tempquantity=quantity[i];
+                    quantity[i]=quantity[j];
+                    quantity[j]=tempquantity;
+
+                    // for recorder level array
+                    int tempreorderLevel=reorderLevel[i];
+                    reorderLevel[i]=reorderLevel[j];
+                    reorderLevel[j]=tempreorderLevel;
+                }
+            }
+        }
+        System.out.println();
+        System.out.println("Product Sort by id successfuly...");
+        System.out.println();
+    } // sort_id() complete
+
+
+    // sorting price in ascending order
+
+    void sort_price(){
+
+        for(int i=0;i<product_no;i++){
+            for(int j=i+1;j<product_no;j++){
+
+                if(price[i]>price[j]){
+
+                    double tempprice=price[i];
+                    price[i]=price[j];
+                    price[j]=tempprice;
+
+                    String tempcategory=category[i];
+                    category[i]=category[j];
+                    category[j]=tempcategory;
+
+                    int tempid=id[i];
+                    id[i]=id[j];
+                    id[j]=tempid;
+
+                    String tempname=name[i];
+                    name[i]=name[j];
+                    name[j]=tempname;
+
+                    int tempquantity=quantity[i];
+                    quantity[i]=quantity[j];
+                    quantity[j]=tempquantity;
+
+                    int tempreorderLevel=reorderLevel[i];
+                    reorderLevel[i]=reorderLevel[j];
+                    reorderLevel[j]=tempreorderLevel;
+                }
+            }
+        }
+        System.out.println();
+        System.out.println("Product Sort by price successfuly...");
+        System.out.println();
+    }// end of sort_price()
+
+
+    // sorting category in alphabetical order
+
+    void sort_category(){
+
+        for(int i=0;i<product_no;i++){
+            for(int j=i+1;j<product_no;j++){
+
+                if(category[i].charAt(0)>category[j].charAt(0)){
+
+                    String tempcategory=category[i];
+                    category[i]=category[j];
+                    category[j]=tempcategory;
+
+                    int tempid=id[i];
+                    id[i]=id[j];
+                    id[j]=tempid;
+
+                    String tempname=name[i];
+                    name[i]=name[j];
+                    name[j]=tempname;
+
+                    double tempprice=price[i];
+                    price[i]=price[j];
+                    price[j]=tempprice;
+
+                    int tempquantity=quantity[i];
+                    quantity[i]=quantity[j];
+                    quantity[j]=tempquantity;
+
+                    int tempreorderLevel=reorderLevel[i];
+                    reorderLevel[i]=reorderLevel[j];
+                    reorderLevel[j]=tempreorderLevel;
+                }
+            }
+        }
+        System.out.println();
+        System.out.println("Product sort by category successfuly...");
+        System.out.println();
+    }// end of sort_category()
+
+
+    // sorting products in alphabetical order by comparing their 1st letter
+
+    void sort_name(){
+
+        for(int i=0;i<product_no;i++){
+            for(int j=i+1;j<product_no;j++){
+
+                if(name[i].charAt(0)>name[j].charAt(0)){
+
+                    int tempid=id[i];
+                    id[i]=id[j];
+                    id[j]=tempid;
+
+                    String tempname=name[i];
+                    name[i]=name[j];
+                    name[j]=tempname;
+
+                    String tempcategory=category[i];
+                    category[i]=category[j];
+                    category[j]=tempcategory;
+
+                    double tempprice=price[i];
+                    price[i]=price[j];
+                    price[j]=tempprice;
+
+                    int tempquantity=quantity[i];
+                    quantity[i]=quantity[j];
+                    quantity[j]=tempquantity;
+
+                    int tempreorderLevel=reorderLevel[i];
+                    reorderLevel[i]=reorderLevel[j];
+                    reorderLevel[j]=tempreorderLevel;
+                }
+            }
+        }
+        System.out.println();
+        System.out.println("Product sort by name successfuly...");
+        System.out.println();
+    } // end of sort_name()
+
+
+    // to view and display products
+
+    void viewProduct(){
+
+        if(checkProduct==true){
+
+            for(int i=0;i<product_no;i++){
+
+                System.out.println("------------------------------------- Product "+id[i]+" ------------------------------------");
+                System.out.println();
+                System.out.println("id : " +id[i]);
+                System.out.println("name : " +name[i]);
+                System.out.println("category : " +category[i]);
+                System.out.println("price : " +price[i]);
+                System.out.println("quantity : " +quantity[i]);
+                System.out.println("reorderLevel : " +reorderLevel[i]);
+                System.out.println();
+                System.out.println("------------------------------------------------------------------------------------------");
+                System.out.println();
+            }
+        }
+        else{
+            System.out.println();
+            System.out.println("Inventory is empty!!");
+            System.out.println("please add products...");
+            System.out.println();
+        }
+
+    }// end of viewProduct()
+
+
+    // to update products
+
+    void updateStock(){
+        Scanner sc=new Scanner(System.in);
+        update_id = new int[update_no];
+        update_quantity = new int[update_no];
+
+        for(int j=0;j<update_no;j++){
+            boolean b=false;
+
+            System.out.println();
+            System.out.println("----------------------------------------------------------------------------------------------");
+            System.out.println();
+            System.out.println("Enter product id which product you want to update");
+            update_id[j]=sc.nextInt();
+
+            for(int i=0;i<product_no;i++){
+
+                if(id[i]==update_id[j]){
+                    System.out.println("Enter quantity");
+                    update_quantity[j]=sc.nextInt();
+                    System.out.println();
+                    quantity[i]+=update_quantity[j];
+                    System.out.println("----------------------------------------------------------------------------------------------");
+                    System.out.println();
+                    b=true;
+                    break;
+                }
+            }
+
+            if(b==false){
+                System.out.println("Data not found");
+                System.out.println();
+            }
+        }
+        for(int i=0;i<product_no;i++){
+            total_product_price+=(price[i]*quantity[i]);
+        }
+    } // end of updateStock()
+
+
+    // to delete product
+
+    void deleteProduct(){
+        Scanner sc=new Scanner(System.in);
+        delete_id = new int[delete_no];
+        delete_quantity = new int[delete_no];
+
+        for(int j=0;j<delete_no;j++){
+            boolean b=false;
+
+            System.out.println();
+            System.out.println("----------------------------------------------------------------------------------------------");
+            System.out.println();
+            System.out.println("Enter product id which product you want to delete");
+            delete_id[j]=sc.nextInt();
+
+            for(int i=0;i<product_no;i++){
+
+                if(id[i]==delete_id[j]){
+                    System.out.println("Enter quantity");
+                    delete_quantity[j]=sc.nextInt();
+                    System.out.println();
+                    quantity[i]-=delete_quantity[j];
+                    System.out.println("----------------------------------------------------------------------------------------------");
+                    System.out.println();
+                    b=true;
+                    break;
+                }
+            }
+
+            if(b==false){
+                System.out.println();
+                System.out.println("Data not found");
+                System.out.println();
+            }
+        }
+    }// end of deleteProduct()
+
+    // low stock alert
+
+    void lowstockalert(){
+
+        for(int i=0;i<product_no;i++){
+
+            if(quantity[i]<=reorderLevel[i]){
+
+                System.out.println();
+                System.out.println("Low Stock Alert : " +name[i]);
+
+            }
+        }
+    }// end of lowstockalert()
+
+    // to search product
+
+    void searchProduct(){
+
+        boolean b=false;
+        Scanner sc=new Scanner(System.in);
+        System.out.println();
+        System.out.println("Enter product id which you want to search");
+        search_id=sc.nextInt();
+
+        for(int i=0;i<product_no;i++){
+
+            if(search_id==id[i]){
+
+                System.out.println("------------------------------------- Searched Product is : ------------------------------------");
+                System.out.println();
+                System.out.println("id : " +id[i]);
+                System.out.println("name : " +name[i]);
+                System.out.println("category : " +category[i]);
+                System.out.println("price : " +price[i]);
+                System.out.println("quantity : " +quantity[i]);
+                System.out.println("reorderLevel : " +reorderLevel[i]);
+                System.out.println();
+                System.out.println("----------------------------------------------------------------------------------------------");
+                System.out.println();
+                b=true;
+                break;
+
+            }
+        }
+        if(b==false){
+            System.out.println();
+            System.out.println("Data not found");
+            System.out.println();
+        }
+    }// end of searchProduct()
+
+    // to generate report
+
+    void Generate_report(){
+
+        System.out.println("--------------------------------------------- Report ----------------------------------------------");
+        System.out.println();
+
+        // to calculate total price of each product
+
+        for(int i=0;i<product_no;i++){
+            System.out.println();
+            System.out.println("Total Price of " +name[i]+ " is : " +(price[i]*quantity[i]));
+
+        }
+        System.out.println();
+
+        // to calculate price of total inventory
+
+        for(int i = 0; i<product_no; i++){
+
+            total_product_price += price[i]*quantity[i];
+
+        }
+
+        for(int j=0;j<delete_no;j++){
+
+            for(int k=0;k<product_no;k++){
+
+                if(delete_id[j]==id[k]){
+                    System.out.println("This product was delete by you : "+delete_quantity[j]+ " quantity of " +name[k]);
+                    total_product_price -=(price[k] * delete_quantity[j]);
+                    break;
+                }
+            }
+        }
+        System.out.println();
+
+        System.out.println("The Total cost of your inventory is " +total_product_price);
+        System.out.println();
+        System.out.println("----------------------------------------------------------------------------------------------");
+        System.out.println();
+    }// end of Generate_report()
+
+    // to view transaction of what items are updated or deleted,etc.
+
+    void view_transaction(){
+
+        viewProduct();
+        System.out.println();
+        for(int i=0;i<update_no;i++){
+
+            System.out.println("----------------------------------- Updated produts -------------------------------------");
+            System.out.println();
+            System.out.println("update product id : " +update_id[i]);
+            System.out.println("update product quantity : " +update_quantity[i]);
+            System.out.println();
+            System.out.println("-----------------------------------------------------------------------------------------");
+            System.out.println();
+
+        }
+        System.out.println();
+        for(int i=0;i<delete_no;i++){
+
+            System.out.println("----------------------------------- Deleted produts -------------------------------------");
+            System.out.println();
+            System.out.println("delete product id : " +delete_id[i]);
+            System.out.println("delete product quantity : " +delete_quantity[i]);
+            System.out.println();
+            System.out.println("-----------------------------------------------------------------------------------------");
+            System.out.println();
+        }
+    }// end of view_transaction()
+
+    // to calculate profit (margin)
+    void viewProductWithMaxProfitMargin(){
+
+        boolean checkLoss = true;
+
+        Scanner sc=new Scanner(System.in);
+        production_price=new double[product_no];
+        profitMargin=new double[product_no];
+
+        for(int i=0;i<product_no;i++){
+
+            System.out.println();
+            System.out.println("----------------------------------------------------------------------------------------------");
+            System.out.println();
+            System.out.println("Enter the production price for " +name[i]+" for calculating profit margin: ");
+            production_price[i]=sc.nextDouble();
+            profitMargin[i] = price[i] - production_price[i];   // profit = SP - CP
+        }
+        System.out.println();
+        System.out.println("Product With Maximum Profit Margin :");
+        System.out.println("----------------------------------------------------------------------------------------------");
+        System.out.println();
+
+        for(int i=0;i<product_no;i++){
+
+            if(profitMargin[i] > 0){
+
+                checkLoss = true;
+
+                System.out.println();
+                System.out.println(" ID: " +id[i]);
+                System.out.println(" Name: " +name[i]);
+                System.out.println(" Category: " +category[i]);
+                System.out.println(" price: " +price[i]);
+                System.out.println(" profitMargin: " +profitMargin[i]);
+                System.out.println();
+            }
+            else{
+                checkLoss = false;
+            }
+            if(checkLoss==false){
+
+                System.out.println("For product "+id[i] + " Sorry , you are in loss !!!");
+                System.out.println();
+            }
+        }
+    }//  end of viewProductWithMaxProfitMargin()
+
+
+    public static void main(String[] args){
+
+        Scanner sc = new Scanner(System.in);
+        InventoryManagementSystem11 manager = new InventoryManagementSystem11();
+
+        // to set admin
+        manager.setupAdmin();
+
+        int choice ;
+        boolean b=true;
+        do{
+            b=true;
+            System.out.println("Inventory Managment System ");
+            System.out.println("1. Add Product ");
+            System.out.println("2. Sort Product by id");
+            System.out.println("3. Sort Product by price");
+            System.out.println("4. Sort Product by category");
+            System.out.println("5. Sort Product by name");
+            System.out.println("6. View Products ");
+            System.out.println("7. Update Stock ");
+            System.out.println("8. Delete Product ");
+            System.out.println("9. Low Stock Alert ");
+            System.out.println("10. Search Product ");
+            System.out.println("11. Generate Stock report");
+            System.out.println("12. view all transaction");
+            System.out.println("13. view Product With Max Profit Margin");
+            System.out.println("14. Exit");
+            System.out.print("Enter Your Choice : ");
+            choice = sc.nextInt();
+
+            switch(choice){
+
+                case 1:
+
+                    manager.checkProduct = true;
+                    System.out.println("How many product you want to add");
+                    product_no=sc.nextInt();
+                    manager.setProduct();
+                    b=false;
+                    break;
+
+                case 2:
